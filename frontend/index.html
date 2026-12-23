@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DesiFit — Desi Fitness & Calorie Tracker</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">DF</div>
+        <div>
+          <h1>DesiFit Tracker</h1>
+          <p class="brand-sub">Desi Nutrition, Activity &amp; Coaching</p>
+        </div>
+      </div>
+      <div class="topbar-controls">
+        <label class="date-label" for="logDate">Log Date</label>
+        <input type="date" id="logDate" class="input-date" />
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- KPI Summary Cards -->
+    <section class="summary-grid" id="summaryCards">
+      <article class="kpi-card kpi-in">
+        <div class="kpi-header">
+          <span class="kpi-label">Calories In</span>
+          <span class="kpi-badge" id="calTargetBadge">Target: --</span>
+        </div>
+        <div class="kpi-value"><strong id="calIn">0</strong> <span class="unit">kcal</span></div>
+        <div class="progress-track">
+          <div class="progress-fill progress-in" id="calProgress" style="width: 0%"></div>
+        </div>
+      </article>
+
+      <article class="kpi-card kpi-out">
+        <div class="kpi-header">
+          <span class="kpi-label">Calories Burned</span>
+        </div>
+        <div class="kpi-value"><strong id="calOut">0</strong> <span class="unit">kcal</span></div>
+        <p class="kpi-foot" id="actCountFoot">0 activities logged</p>
+      </article>
+
+      <article class="kpi-card kpi-net">
+        <div class="kpi-header">
+          <span class="kpi-label">Net Balance</span>
+        </div>
+        <div class="kpi-value"><strong id="netCal">0</strong> <span class="unit">kcal</span></div>
+        <p class="kpi-foot">Intake minus burned</p>
+      </article>
+
+      <article class="kpi-card kpi-walk">
+        <div class="kpi-header">
+          <span class="kpi-label">Walk / Run</span>
+        </div>
+        <div class="kpi-value"><strong id="walkKm">0</strong> <span class="unit">km</span></div>
+        <p class="kpi-foot" id="weeklyWalkFoot">7-day: -- km</p>
+      </article>
+    </section>
+
+    <!-- Macros Strip -->
+    <section class="panel macros-panel">
+      <div class="panel-head">
+        <h2>Daily Macros</h2>
+        <span class="pill" id="proteinTargetPill">Protein Target: -- g</span>
+      </div>
+      <div class="macros-grid">
+        <div class="macro-item">
+          <div class="macro-top">
+            <span>Protein</span>
+            <strong id="macroProtein">0 g</strong>
+          </div>
+          <div class="progress-track">
+            <div class="progress-fill macro-protein" id="proteinBar" style="width: 0%"></div>
+          </div>
+        </div>
+        <div class="macro-item">
+          <div class="macro-top">
+            <span>Carbs</span>
+            <strong id="macroCarbs">0 g</strong>
+          </div>
+          <div class="progress-track">
+            <div class="progress-fill macro-carbs" id="carbsBar" style="width: 0%"></div>
+          </div>
+        </div>
+        <div class="macro-item">
+          <div class="macro-top">
+            <span>Fat</span>
+            <strong id="macroFat">0 g</strong>
+          </div>
+          <div class="progress-track">
+            <div class="progress-fill macro-fat" id="fatBar" style="width: 0%"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Main 2-Column Workspace -->
+    <div class="workspace-grid">
+      <!-- Log Desi Meal -->
+      <section class="panel">
+        <div class="panel-head">
+          <h2>Log Desi Meal</h2>
+          <span class="hint-inline" id="mealCountBadge">0 items</span>
+        </div>
+        <div class="search-wrap">
+          <input type="text" id="foodSearch" placeholder="Search desi food (e.g. roti, daal, biryani, lassi)..." />
+        </div>
+        <form id="mealForm" class="form-grid">
+          <div class="field field-grow">
+            <label for="foodSelect">Food Item</label>
+            <select id="foodSelect" required></select>
+          </div>
+          <div class="field field-sm">
+            <label for="mealQty">Servings</label>
+            <input type="number" id="mealQty" step="0.5" min="0.5" max="20" value="1" required />
+          </div>
+          <div class="field field-btn">
+            <button type="submit" class="btn btn-primary">Add Meal</button>
+          </div>
+        </form>
+        <ul id="mealList" class="item-list"></ul>
+      </section>
+
+      <!-- Log Walk / Exercise -->
+      <section class="panel">
+        <div class="panel-head">
+          <h2>Log Walk / Exercise</h2>
+          <span class="hint-inline" id="activityCountBadge">0 sessions</span>
+        </div>
+        <form id="activityForm" class="form-grid">
+          <div class="field field-grow">
+            <label for="activityType">Activity</label>
+            <input type="text" id="activityType" value="Walk / Jog Intervals" list="activityPresets" required />
+            <datalist id="activityPresets">
+              <option value="Brisk Morning Walk"></option>
+              <option value="Walk / Jog Intervals"></option>
+              <option value="Treadmill Run"></option>
+              <option value="Cycling"></option>
+              <option value="Strength Training"></option>
+            </datalist>
+          </div>
+          <div class="field field-sm">
+            <label for="distanceKm">Distance (km)</label>
+            <input type="number" id="distanceKm" step="0.1" min="0" max="100" placeholder="3.5" required />
+          </div>
+          <div class="field field-sm">
+            <label for="durationMin">Duration (min)</label>
+            <input type="number" id="durationMin" min="1" max="1440" placeholder="35" required />
+          </div>
+          <div class="field field-btn">
+            <button type="submit" class="btn btn-primary">Add Activity</button>
+          </div>
+        </form>
+        <ul id="activityList" class="item-list"></ul>
+      </section>
+
+      <!-- Daily Target Calculator -->
+      <section class="panel">
+        <div class="panel-head">
+          <h2>Daily Target (BMR / TDEE)</h2>
+          <span class="hint-inline">Mifflin-St Jeor</span>
+        </div>
+        <form id="targetForm" class="target-grid">
+          <div class="field">
+            <label for="sex">Sex</label>
+            <select id="sex">
+              <option value="male">Male</option>
+              <option value="female">Female</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="age">Age</label>
+            <input type="number" id="age" min="12" max="100" value="30" required />
+          </div>
+          <div class="field">
+            <label for="heightCm">Height (cm)</label>
+            <input type="number" id="heightCm" min="100" max="250" value="175" required />
+          </div>
+          <div class="field">
+            <label for="weightKg">Weight (kg)</label>
+            <input type="number" id="weightKg" min="30" max="250" step="0.5" value="72" required />
+          </div>
+          <div class="field field-span2">
+            <label for="activityFactor">Activity Level</label>
+            <select id="activityFactor">
+              <option value="1.2">Sedentary (desk job, little exercise)</option>
+              <option value="1.375" selected>Lightly Active (1–3 days/week)</option>
+              <option value="1.55">Moderately Active (3–5 days/week)</option>
+              <option value="1.725">Very Active (6–7 days/week)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="goal">Goal</label>
+            <select id="goal">
+              <option value="lose">Lose Weight (-400 kcal)</option>
+              <option value="maintain" selected>Maintain</option>
+              <option value="gain">Gain Weight (+300 kcal)</option>
+            </select>
+          </div>
+          <div class="field field-btn">
+            <button type="submit" class="btn btn-secondary">Calculate &amp; Save</button>
+          </div>
+        </form>
+        <div id="targetOutput" class="target-result">
+          <span>BMR: <strong>--</strong></span>
+          <span>TDEE: <strong>--</strong></span>
+          <span>Target: <strong>-- kcal</strong></span>
+          <span>Protein: <strong>-- g</strong></span>
+        </div>
+      </section>
+
+      <!-- Coach / Gym Notes -->
+      <section class="panel">
+        <div class="panel-head">
+          <h2>Coach / Gym Notes</h2>
+          <span class="hint-inline">Daily feedback</span>
+        </div>
+        <form id="coachForm" class="form-grid">
+          <div class="field field-sm">
+            <label for="clientName">Client</label>
+            <input type="text" id="clientName" placeholder="e.g. Umar" required />
+          </div>
+          <div class="field field-grow">
+            <label for="coachNote">Note</label>
+            <input type="text" id="coachNote" placeholder="Diet or walk feedback..." required />
+          </div>
+          <div class="field field-btn">
+            <button type="submit" class="btn btn-secondary">Save Note</button>
+          </div>
+        </form>
+        <ul id="coachList" class="item-list"></ul>
+      </section>
+    </div>
+
+    <!-- Weekly Summary -->
+    <section class="panel weekly-panel">
+      <div class="panel-head">
+        <h2>Weekly Summary (Last 7 Days)</h2>
+        <p id="weeklyStats" class="hint-inline">Avg Intake: -- kcal | Total Walk: -- km</p>
+      </div>
+      <div id="weeklyChart" class="weekly-chart" aria-label="7-day calorie intake chart"></div>
+      <ul id="weeklyList" class="weekly-list"></ul>
+    </section>
+  </main>
+
+  <div id="toastContainer" class="toast-container" aria-live="polite"></div>
+  <script src="app.js"></script>
+</body>
+</html>

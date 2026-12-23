@@ -1,0 +1,77 @@
+[
+  {
+    "id": "roti_1",
+    "name": "Roti (Whole Wheat)",
+    "serving": "1 medium",
+    "calories": 120,
+    "protein_g": 3.5,
+    "carbs_g": 24.0,
+    "fat_g": 1.2
+  },
+  {
+    "id": "paratha_05",
+    "name": "Paratha (Half)",
+    "serving": "0.5 medium",
+    "calories": 160,
+    "protein_g": 3.0,
+    "carbs_g": 19.0,
+    "fat_g": 7.8
+  },
+  {
+    "id": "egg_boiled",
+    "name": "Egg (Boiled)",
+    "serving": "1 large",
+    "calories": 78,
+    "protein_g": 6.3,
+    "carbs_g": 0.6,
+    "fat_g": 5.3
+  },
+  {
+    "id": "daal_bowl",
+    "name": "Daal (Cooked)",
+    "serving": "1 bowl",
+    "calories": 180,
+    "protein_g": 10.5,
+    "carbs_g": 26.0,
+    "fat_g": 3.5
+  },
+  {
+    "id": "chicken_salan",
+    "name": "Chicken Salan",
+    "serving": "1 serving",
+    "calories": 290,
+    "protein_g": 26.0,
+    "carbs_g": 6.0,
+    "fat_g": 17.0
+  },
+  {
+    "id": "lassi_unsweet",
+    "name": "Yogurt Lassi (Unsweetened)",
+    "serving": "1 glass",
+    "calories": 110,
+    "protein_g": 6.0,
+    "carbs_g": 8.0,
+    "fat_g": 5.5
+  },
+  { "id": "roti_1", "name": "Tandoori Roti", "serving": "1 roti (~90g)", "calories": 210, "protein_g": 6.0 },
+  { "id": "paratha_1", "name": "Desi Ghee Paratha", "serving": "1 medium", "calories": 320, "protein_g": 7.0 },
+  { "id": "egg_2", "name": "Boiled / Fried Eggs (2)", "serving": "2 eggs", "calories": 180, "protein_g": 12.5 },
+  { "id": "daal_1", "name": "Daal Chana / Masoor", "serving": "1 bowl (~200g)", "calories": 240, "protein_g": 13.0 },
+  { "id": "lassi_1", "name": "Unsweetened Yogurt Lassi", "serving": "1 glass (250ml)", "calories": 110, "protein_g": 6.5 },
+  { "id": "chai_1", "name": "Low-Sugar Milk Tea (Chai)", "serving": "1 cup", "calories": 95, "protein_g": 3.2 },
+  { "id": "qahwa_1", "name": "Herbal Qahwa (Sonf/Zeera)", "serving": "1 cup", "calories": 25, "protein_g": 0.2 },
+  { "id": "fig_1", "name": "Soaked Fig (Anjeer)", "serving": "1 piece", "calories": 45, "protein_g": 0.5 },
+  { "id": "sabzi_1", "name": "Mix Sabzi / Desi Tori", "serving": "1 bowl (~180g)", "calories": 145, "protein_g": 4.2 },
+  { "id": "pancake_1", "name": "Potato Egg Cheese Pancake", "serving": "1 serving", "calories": 340, "protein_g": 16.0 },
+  { "id": "chicken_1", "name": "Grilled / Salan Chicken", "serving": "150g", "calories": 265, "protein_g": 34.0 },
+  { "id": "chawal_1", "name": "Steamed Basmati Rice", "serving": "1 plate (~200g)", "calories": 260, "protein_g": 5.0 },
+  { "id": "yogurt_1", "name": "Plain Dahi (Curd)", "serving": "1 cup (200g)", "calories": 130, "protein_g": 8.0 },
+  { "id": "seed_mix_1", "name": "Roasted Seed-Nut Protein Mix", "serving": "1 scoop (~30g)", "calories": 155, "protein_g": 9.5 }
+
+
+
+
+
+]
+
+  
