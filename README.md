@@ -45,6 +45,13 @@ Desi_fitness_Tracker/
 └── README.md
 
 
+### 4. Quick Start (Local)
+```markdown
+## ⚡ Quick Start (Local)
+
+### 1. Run the Backend (FastAPI)
+
+```bash
 cd backend
 python -m venv .venv
 # Windows (PowerShell): .venv\Scripts\Activate.ps1
@@ -52,6 +59,49 @@ python -m venv .venv
 pip install fastapi uvicorn pydantic
 uvicorn app.main:app --reload
 
-2. Run the Frontend
-Open frontend/index.html using VS Code Live Server (or serve the frontend/ folder over HTTP) and ensure API_BASE points to http://127.0.0.1:8000/api.
+
+
+### 5. API Overview
+```markdown
+## 🔌 API Overview
+
+| Method | Endpoint | Purpose |
+| :--- | :--- | :--- |
+| `GET` | `/api/foods?q=` | List or search Desi foods |
+| `POST` | `/api/meals` | Log a meal entry |
+| `POST` | `/api/activities` | Log a walk or workout |
+| `GET` | `/api/summary?date=` | Daily intake, burn, net & logs |
+| `POST` | `/api/targets` | Calculate BMR, TDEE & protein target |
+| `GET` | `/api/weekly-summary?end_date=` | 7-day averages & totals |
+| `POST` | `/api/coach-notes` | Save a coach/client note |
+| `GET` | `/api/coach-notes?date=` | Fetch notes for a date |
+
+## 💼 Business & Demo Angles
+
+- **B2C:** Everyday calorie/protein tracking tailored to South Asian home kitchens.
+- **B2B:** Lightweight client check-in & diet-note portal for local gyms and online coaches.
+
+> **Disclaimer:** Calorie and BMR/TDEE estimates are for general guidance only, not medical advice.
+
+## 🗺️ Roadmap
+
+- [ ] Export daily & weekly reports to CSV/PDF
+- [ ] WhatsApp reminders for meals and walk goals
+- [ ] Multi-coach authentication & client roles
+- [ ] Cloud deployment (FastAPI + managed DB)
+
+## 🤝 Contributing
+
+Pull requests and feature ideas for Desi nutrition accuracy are welcome. Open an issue before making major changes.
+
+## 📄 License
+
+Add your preferred license (for example, MIT) before public commercial use.
+
+## 👤 Author
+
+**Umar Hayat** — [GitHub](https://github.com/Umarhayat08)
+
+
+
 
