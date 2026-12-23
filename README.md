@@ -52,4 +52,6 @@ python -m venv .venv
 pip install fastapi uvicorn pydantic
 uvicorn app.main:app --reload
 
+2. Run the Frontend
+Open frontend/index.html using VS Code Live Server (or serve the frontend/ folder over HTTP) and ensure API_BASE points to http://127.0.0.1:8000/api.
 
