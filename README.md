@@ -43,3 +43,13 @@ Desi_fitness_Tracker/
 │   └── app.js               # API integration & state updates
 ├── .gitignore
 └── README.md
+
+
+cd backend
+python -m venv .venv
+# Windows (PowerShell): .venv\Scripts\Activate.ps1
+# macOS/Linux: source .venv/bin/activate
+pip install fastapi uvicorn pydantic
+uvicorn app.main:app --reload
+
+
